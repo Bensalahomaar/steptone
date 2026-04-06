@@ -60,12 +60,11 @@ function loadHeroSlides() {
     const raw = localStorage.getItem(HERO_STORAGE_KEY)
     if (!raw) return DEFAULT_HERO_SLIDES
     const parsed = JSON.parse(raw)
-    // Tableau vide = choix utilisateur valide, ne pas réinjecter les visuels de démo.
     if (!Array.isArray(parsed)) return DEFAULT_HERO_SLIDES
     return parsed.map((s, i) => ({
       id: s.id || `h${i + 1}`,
-      src: typeof s.src === 'string' ? s.src : DEFAULT_HERO_SLIDES[i]?.src,
-      alt: typeof s.alt === 'string' ? s.alt : (DEFAULT_HERO_SLIDES[i]?.alt || ''),
+      src: typeof s.src === 'string' ? s.src : '',
+      alt: typeof s.alt === 'string' ? s.alt : '',
     })).filter((s) => s.src)
   } catch {
     return DEFAULT_HERO_SLIDES
@@ -75,9 +74,9 @@ function loadHeroSlides() {
 function loadHomeCategories() {
   try {
     const raw = localStorage.getItem(HOME_CATEGORIES_STORAGE_KEY)
-    if (!raw) return DEFAULT_HOME_CATEGORIES
+    if (!raw) return [...DEFAULT_HOME_CATEGORIES]
     const parsed = JSON.parse(raw)
-    if (!Array.isArray(parsed)) return DEFAULT_HOME_CATEGORIES
+    if (!Array.isArray(parsed)) return [...DEFAULT_HOME_CATEGORIES]
     return parsed.map((c, i) => ({
       id: c.id || `c${i + 1}`,
       name: String(c.name || ''),
@@ -87,7 +86,7 @@ function loadHomeCategories() {
       count: Number.isFinite(Number(c.count)) ? Number(c.count) : 0,
     })).filter((c) => c.name && c.image)
   } catch {
-    return DEFAULT_HOME_CATEGORIES
+    return [...DEFAULT_HOME_CATEGORIES]
   }
 }
 

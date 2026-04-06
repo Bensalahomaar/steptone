@@ -99,56 +99,62 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
-        <div className="text-center mb-14">
-          <h2 className="section-title">Nos Collections</h2>
-          <div className="gold-line" />
-          <p className="text-neutral-600 dark:text-gray-500 text-sm tracking-wide mt-4">Explorez notre univers de style et d&apos;élégance</p>
-        </div>
-
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          {homeCategories.map((cat) => (
-            <Link key={cat.id} to={cat.path} className="group relative overflow-hidden aspect-[3/4]">
-              <img
-                src={cat.image}
-                alt={cat.name}
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
-              <div className="absolute inset-0 bg-gold-500/0 group-hover:bg-gold-500/10 transition-colors duration-300" />
-              <div className="absolute bottom-0 left-0 right-0 p-5">
-                <span className="text-gold-400 text-[9px] tracking-[0.3em] uppercase">{cat.count} articles</span>
-                <h3 className="text-white text-xl font-light tracking-wider mt-1">{cat.name}</h3>
-                <p className="text-gray-400 text-xs mt-0.5">{cat.desc}</p>
-                <div className="flex items-center gap-2 mt-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <span className="text-gold-400 text-xs tracking-widest uppercase">Voir tout</span>
-                  <ArrowRight size={12} className="text-gold-400" />
-                </div>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="flex items-center justify-between mb-10">
-          <div>
-            <h2 className="section-title">Nouveautés</h2>
-            <div className="w-12 h-px bg-gold-500 mt-3" />
+      {homeCategories.length > 0 && (
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+          <div className="text-center mb-14">
+            <h2 className="section-title">Nos Collections</h2>
+            <div className="gold-line" />
+            <p className="text-neutral-600 dark:text-gray-500 text-sm tracking-wide mt-4">
+              Explorez notre univers de style et d&apos;élégance
+            </p>
           </div>
-          <Link
-            to="/#catalogue"
-            className="flex items-center gap-2 text-gold-600 hover:text-gold-500 dark:text-gold-400 dark:hover:text-gold-300 text-xs tracking-widest uppercase transition-colors"
-          >
-            Tout voir <ArrowRight size={14} />
-          </Link>
-        </div>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          {nouveautesProducts.map((p) => (
-            <ProductCard key={p.id} product={p} />
-          ))}
-        </div>
-      </section>
+
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            {homeCategories.map((cat) => (
+              <Link key={cat.id} to={cat.path} className="group relative overflow-hidden aspect-[3/4]">
+                <img
+                  src={cat.image}
+                  alt={cat.name}
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
+                <div className="absolute inset-0 bg-gold-500/0 group-hover:bg-gold-500/10 transition-colors duration-300" />
+                <div className="absolute bottom-0 left-0 right-0 p-5">
+                  <span className="text-gold-400 text-[9px] tracking-[0.3em] uppercase">{cat.count} articles</span>
+                  <h3 className="text-white text-xl font-light tracking-wider mt-1">{cat.name}</h3>
+                  <p className="text-gray-400 text-xs mt-0.5">{cat.desc}</p>
+                  <div className="flex items-center gap-2 mt-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <span className="text-gold-400 text-xs tracking-widest uppercase">Voir tout</span>
+                    <ArrowRight size={12} className="text-gold-400" />
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {nouveautesProducts.length > 0 && (
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+          <div className="flex items-center justify-between mb-10">
+            <div>
+              <h2 className="section-title">Nouveautés</h2>
+              <div className="w-12 h-px bg-gold-500 mt-3" />
+            </div>
+            <Link
+              to="/#catalogue"
+              className="flex items-center gap-2 text-gold-600 hover:text-gold-500 dark:text-gold-400 dark:hover:text-gold-300 text-xs tracking-widest uppercase transition-colors"
+            >
+              Tout voir <ArrowRight size={14} />
+            </Link>
+          </div>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            {nouveautesProducts.map((p) => (
+              <ProductCard key={p.id} product={p} />
+            ))}
+          </div>
+        </section>
+      )}
 
       <section
         id="catalogue"
