@@ -165,43 +165,8 @@ function loadProductsCatalogSyncLocalOnly(seedList) {
 
 const StoreContext = createContext()
 
-export const products = [
-  // Claquettes Femme
-  { id: 1, name: 'Claquette Velvet Gold', category: 'claquettes-femme', gender: 'femme', price: 89, oldPrice: 120, image: 'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=500&q=80', isNew: true, isSale: true, sizes: [36,37,38,39,40,41], colors: ['#1a1a1a','#c8860f','#fff'], description: 'Claquette en cuir végan avec semelle rembourrée. Élégance et confort au quotidien.', stock: 15 },
-  { id: 2, name: 'Slide Premium Noir', category: 'claquettes-femme', gender: 'femme', price: 75, oldPrice: null, image: 'https://images.unsplash.com/photo-1603808033192-082d6919d3e1?w=500&q=80', isNew: false, isSale: false, sizes: [36,37,38,39,40], colors: ['#1a1a1a','#8B4513'], description: 'Slide minimaliste en cuir pleine fleur, doublure confort.', stock: 22 },
-  // Claquettes Homme
-  { id: 3, name: 'Claquette Sport Elite', category: 'claquettes-homme', gender: 'homme', price: 65, oldPrice: 85, image: 'https://images.unsplash.com/photo-1556906781-9a412961d28e?w=500&q=80', isNew: false, isSale: true, sizes: [40,41,42,43,44,45,46], colors: ['#1a1a1a','#2d4a7a','#fff'], description: 'Claquette sport avec bande logo emblématique et semelle antidérapante.', stock: 30 },
-  { id: 4, name: 'Slide Cuir Tressé', category: 'claquettes-homme', gender: 'homme', price: 95, oldPrice: null, image: 'https://images.unsplash.com/photo-1603808033192-082d6919d3e1?w=500&q=80', isNew: true, isSale: false, sizes: [41,42,43,44,45], colors: ['#8B4513','#1a1a1a'], description: 'Slide artisanal en cuir tressé, finition dorée. Allure luxe.', stock: 10 },
-  // Chaussures Femme
-  { id: 5, name: 'Escarpins Signature', category: 'chaussures-femme', gender: 'femme', price: 189, oldPrice: 250, image: 'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=500&q=80', isNew: true, isSale: true, sizes: [35,36,37,38,39,40,41], colors: ['#1a1a1a','#c8860f','#8B0000'], description: 'Escarpins taille aiguille en cuir nappa. La quintessence du luxe.', stock: 8 },
-  { id: 6, name: 'Sneaker Luxe Blanc', category: 'chaussures-femme', gender: 'femme', price: 145, oldPrice: null, image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=80', isNew: false, isSale: false, sizes: [35,36,37,38,39,40,41], colors: ['#fff','#f5f5dc','#c8c8c8'], description: 'Sneaker haut de gamme en cuir blanc, semelle plateforme légère.', stock: 20 },
-  { id: 7, name: 'Loafer Velours Rose', category: 'chaussures-femme', gender: 'femme', price: 135, oldPrice: 165, image: 'https://images.unsplash.com/photo-1518894781321-630e638d0742?w=500&q=80', isNew: false, isSale: true, sizes: [36,37,38,39,40], colors: ['#c8a0a0','#1a1a1a','#c8860f'], description: 'Loafer en velours avec mors doré. Élégance décontractée.', stock: 12 },
-  // Chaussures Homme
-  { id: 8, name: 'Oxford Classic Noir', category: 'chaussures-homme', gender: 'homme', price: 220, oldPrice: null, image: 'https://images.unsplash.com/photo-1533867617858-e7b97e060509?w=500&q=80', isNew: true, isSale: false, sizes: [40,41,42,43,44,45,46], colors: ['#1a1a1a','#8B4513'], description: 'Derby en cuir de veau lisse, couture blake pour légèreté maximale.', stock: 15 },
-  { id: 9, name: 'Chelsea Boot Premium', category: 'chaussures-homme', gender: 'homme', price: 195, oldPrice: 240, image: 'https://images.unsplash.com/photo-1608256246200-53e635b5b65f?w=500&q=80', isNew: false, isSale: true, sizes: [41,42,43,44,45], colors: ['#1a1a1a','#4a3728'], description: 'Chelsea boot en cuir brossé avec élastiques renforcés. Style urbain premium.', stock: 18 },
-  { id: 10, name: 'Sneaker Runner Gold', category: 'chaussures-homme', gender: 'homme', price: 160, oldPrice: null, image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=80', isNew: true, isSale: false, sizes: [40,41,42,43,44,45,46], colors: ['#1a1a1a','#c8860f','#fff'], description: 'Sneaker running haut de gamme avec empiècements cuir et accents dorés.', stock: 25 },
-  // Hoodies Femme
-  { id: 11, name: 'Hoodie Velours Femme', category: 'hoodies', gender: 'femme', price: 120, oldPrice: 150, image: 'https://images.unsplash.com/photo-1556821840-3a63f15732d2?w=500&q=80', isNew: true, isSale: true, sizes: ['XS','S','M','L','XL'], colors: ['#2d4a7a','#1a1a1a','#8B4513','#c8a0a0'], description: 'Hoodie oversize en velours doux. Logo brodé ton sur ton. Confort absolu.', stock: 35 },
-  { id: 12, name: 'Zip Hoodie Satin Trim', category: 'hoodies', gender: 'femme', price: 135, oldPrice: null, image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=500&q=80', isNew: false, isSale: false, sizes: ['XS','S','M','L','XL'], colors: ['#1a1a1a','#fff','#c8860f'], description: 'Hoodie zippé avec finitions satin et logo StepTone en or.', stock: 28 },
-  // Hoodies Homme
-  { id: 13, name: 'Hoodie Heavy Cotton', category: 'hoodies', gender: 'homme', price: 110, oldPrice: 140, image: 'https://images.unsplash.com/photo-1556821840-3a63f15732d2?w=500&q=80', isNew: false, isSale: true, sizes: ['S','M','L','XL','XXL'], colors: ['#1a1a1a','#2d4a7a','#3d3d3d','#fff'], description: 'Hoodie 420gsm premium. Coton épais et broderie chest logo signature.', stock: 40 },
-  { id: 14, name: 'Tech Hoodie Noir', category: 'hoodies', gender: 'homme', price: 145, oldPrice: null, image: 'https://images.unsplash.com/photo-1490114538077-0a7f8cb49891?w=500&q=80', isNew: true, isSale: false, sizes: ['S','M','L','XL','XXL'], colors: ['#1a1a1a','#c8860f'], description: 'Hoodie technique avec tissu stretch et détails réfléchissants. Sport & style.', stock: 22 },
-  // Pulls Femme
-  { id: 15, name: 'Pull Cachemire Femme', category: 'pulls', gender: 'femme', price: 180, oldPrice: 220, image: 'https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=500&q=80', isNew: true, isSale: true, sizes: ['XS','S','M','L','XL'], colors: ['#c8a0a0','#1a1a1a','#c8860f','#fff'], description: 'Pull 100% cachemire grade A. Douceur et chaleur incomparables.', stock: 18 },
-  { id: 16, name: 'Turtleneck Silk Blend', category: 'pulls', gender: 'femme', price: 155, oldPrice: null, image: 'https://images.unsplash.com/photo-1551489186-cf8726f514f8?w=500&q=80', isNew: false, isSale: false, sizes: ['XS','S','M','L'], colors: ['#1a1a1a','#2d4a7a','#fff'], description: 'Col roulé en mélange soie. Tombé parfait, textures luxueuses.', stock: 20 },
-  // Pulls Homme
-  { id: 17, name: 'Pull Laine Mérinos', category: 'pulls', gender: 'homme', price: 165, oldPrice: 200, image: 'https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=500&q=80', isNew: false, isSale: true, sizes: ['S','M','L','XL','XXL'], colors: ['#3d3d3d','#1a1a1a','#2d4a7a','#4a3728'], description: 'Pull en laine mérinos extra-fine. Régulation thermique naturelle.', stock: 30 },
-  { id: 18, name: 'Crewneck Signature Gold', category: 'pulls', gender: 'homme', price: 130, oldPrice: null, image: 'https://images.unsplash.com/photo-1490114538077-0a7f8cb49891?w=500&q=80', isNew: true, isSale: false, sizes: ['S','M','L','XL','XXL'], colors: ['#1a1a1a','#c8860f','#3d3d3d'], description: 'Crewneck épais avec broderie signature dorée sur la poitrine.', stock: 25 },
-]
-
-const seedOrders = [
-  { id: '#ST-1042', customer: 'Amira Ben Salem', email: 'amira@email.com', items: 3, total: 389, status: 'livré', date: '2026-04-02', products: ['Escarpins Signature', 'Pull Cachemire', 'Hoodie Velours'] },
-  { id: '#ST-1041', customer: 'Khalil Trabelsi', email: 'khalil@email.com', items: 2, total: 220, status: 'en_cours', date: '2026-04-03', products: ['Oxford Classic', 'Pull Laine Mérinos'] },
-  { id: '#ST-1040', customer: 'Nour Mansouri', email: 'nour@email.com', items: 1, total: 145, status: 'expédié', date: '2026-04-01', products: ['Tech Hoodie Noir'] },
-  { id: '#ST-1039', customer: 'Youssef Gharbi', email: 'youssef@email.com', items: 4, total: 540, status: 'livré', date: '2026-03-30', products: ['Chelsea Boot', 'Hoodie Heavy', 'Pull Mérinos', 'Slide Cuir'] },
-  { id: '#ST-1038', customer: 'Salma Bouaziz', email: 'salma@email.com', items: 2, total: 265, status: 'annulé', date: '2026-03-29', products: ['Sneaker Luxe Blanc', 'Loafer Velours'] },
-  { id: '#ST-1037', customer: 'Amine Hamdi', email: 'amine@email.com', items: 1, total: 160, status: 'en_cours', date: '2026-04-04', products: ['Sneaker Runner Gold'] },
-]
+/** Catalogue par défaut : vide. Les produits viennent uniquement de l’admin / IndexedDB / localStorage. */
+export const products = []
 
 function normalizeLineItem(li) {
   const unit = Number(li.unitPrice)
@@ -242,20 +207,20 @@ function normalizeOrder(o, i) {
 }
 
 function loadOrders() {
-  if (typeof window === 'undefined') return seedOrders.map((o, i) => normalizeOrder(o, i))
+  if (typeof window === 'undefined') return []
   try {
     const raw = localStorage.getItem(ORDERS_STORAGE_KEY)
-    if (!raw) return seedOrders.map((o, i) => normalizeOrder(o, i))
+    if (!raw) return []
     const parsed = JSON.parse(raw)
-    if (!Array.isArray(parsed) || parsed.length === 0) return seedOrders.map((o, i) => normalizeOrder(o, i))
+    if (!Array.isArray(parsed)) return []
     return parsed.map((o, i) => normalizeOrder(o, i))
   } catch {
-    return seedOrders.map((o, i) => normalizeOrder(o, i))
+    return []
   }
 }
 
-/** Données initiales (démo) — l’état réel des commandes est dans le StoreProvider + localStorage */
-export const orders = seedOrders
+/** Référence exportée (vide) — les commandes réelles viennent du state + localStorage */
+export const orders = []
 
 /** Forfait livraison pour toute la commande : le montant le plus élevé parmi les lignes du panier */
 export function shippingFeeForCartItems(items) {
